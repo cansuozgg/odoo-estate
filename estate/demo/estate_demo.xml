@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="type_apartment" model="estate.property.type">
+        <field name="name">Apartment</field>
+    </record>
+    <record id="type_house" model="estate.property.type">
+        <field name="name">House</field>
+    </record>
+
+    <record id="buyer_one" model="res.partner">
+        <field name="name">Demo Buyer 1</field>
+    </record>
+    <record id="buyer_two" model="res.partner">
+        <field name="name">Demo Buyer 2</field>
+    </record>
+
+    <record id="property_apartment" model="estate.property">
+        <field name="name">City Centre Apartment</field>
+        <field name="property_type_id" ref="type_apartment"/>
+        <field name="postcode">34000</field>
+        <field name="bedrooms">2</field>
+        <field name="living_area">95</field>
+        <field name="expected_price">200000</field>
+    </record>
+    <record id="property_house" model="estate.property">
+        <field name="name">House with Garden</field>
+        <field name="property_type_id" ref="type_house"/>
+        <field name="postcode">78000</field>
+        <field name="bedrooms">4</field>
+        <field name="living_area">160</field>
+        <field name="garden" eval="True"/>
+        <field name="garden_area">120</field>
+        <field name="garden_orientation">south</field>
+        <field name="expected_price">320000</field>
+    </record>
+
+    <record id="offer_one" model="estate.property.offer">
+        <field name="property_id" ref="property_apartment"/>
+        <field name="partner_id" ref="buyer_one"/>
+        <field name="price">170000</field>
+    </record>
+    <record id="offer_two" model="estate.property.offer">
+        <field name="property_id" ref="property_apartment"/>
+        <field name="partner_id" ref="buyer_two"/>
+        <field name="price">192000</field>
+    </record>
+</odoo>
